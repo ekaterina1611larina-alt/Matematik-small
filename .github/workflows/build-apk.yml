@@ -35,7 +35,7 @@ jobs:
       - name: Extract project
         id: extract
         run: |
-          unzip -q MalenkiyMatematik_Android_v2_Project.zip -d project
+          unzip -q "$(ls *.zip | head -n 1)" -d project
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle -print -quit)")
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
 
